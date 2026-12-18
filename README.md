@@ -31,8 +31,7 @@ Three computational runs produced identical counts.
 ## Manuscript and Source Code
 
 - [Full paper (PDF)](paper.pdf)
-- [LaTeX source](main.tex)
-- [Computational verification](verification/)
+- [Download the source and computational verification package (ZIP)](erdos366_github.zip) — includes `main.tex`, verification code, and computational records.
 
 ## Dependencies and Limitations
 
