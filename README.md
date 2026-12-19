@@ -1,9 +1,13 @@
 
-# Erdos Problem 366 Solved
+# Erdős Problem 366 — conditional proof
 
 **Author:** anonymous  
 **Date:** December 17, 2026  
 **Status:** Conditional proof
+
+## Revised manuscript (20 December 2026)
+
+[Revision 2: revised manuscript and complete verification package](revision-2/README.md). This version responds to the partial review of December 18, strengthens the explicit cutoff to log10 B < 33.88349, and includes one fresh full replay. The previous version is preserved below for reference. The conclusion remains conditional.
 
 ## Overview
 

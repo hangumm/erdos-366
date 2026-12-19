@@ -1,0 +1,1297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,hmargin=28mm,top=26mm,bottom=28mm]{geometry}
+\usepackage{microtype,booktabs,array,longtable,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{24374B}
+\definecolor{link}{HTML}{155B53}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link,
+ pdfauthor={anonymous},pdftitle={A conditional negative answer to Erdos problem 366}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vpp}{\mathrm v}
+\newcommand{\D}{\partial}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\mone}{\mathbf 1}
+\title{\LARGE\bfseries A conditional negative answer to Erd\H{o}s problem 366}
+\author{anonymous}
+\date{Revised December 20, 2026 (first version December 17, 2026)}
+\begin{document}
+\maketitle
+\begin{center}
+\small\textit{Conditional proof based on the spectral height preprints of December 14, 2026}
+\end{center}
+\begin{abstract}
+Assuming the absolute spectral height inequality for nonrational marks
+of OpenAI (December 14, 2026), together with its first-order local
+comparison results, we reduce Erd\H{o}s problem 366 to an explicit
+finite search. A degree-eight Laurent cover, followed by a cubic
+change of coordinates, yields a prime-exponent-sensitive inequality
+for a powerful integer \(A\) with cube-full successor \(B=A+1\).
+The inequality gives \(\log_{10}B<33.88349<34\) for any hypothetical solution
+with \(B\ge10^{31}\). After excluding pure cubes, it restricts \(B\) to
+seventeen cube-twist families below \(10^{32.7}\), with smaller
+family-specific bounds. An exact segmented sieve processes
+\(15\,795\,185\,399\) raw indices and finds no solution.
+Combining the new reduction and search with the previously reported
+exhaustive computation through \(10^{31}\) gives the desired
+nonexistence result, conditional on the cited inputs. This revision specifies the exact analytic premises, verifies their application, expands the hand derivation of the cutoff, and includes a fresh complete replay of the finite search. We do not claim an unconditional proof.
+\end{abstract}
+\noindent\textbf{MSC 2020:} 11A25, 11D61, 11G50. \quad
+\textbf{Keywords:} powerful numbers, cube-full numbers, heights,
+local pivots, exact computation.
+\setcounter{tocdepth}{1}\tableofcontents
+\clearpage
+
+\section{Introduction}
+An integer \(n>0\) is \(k\)-full if \(v_p(n)\ge k\) for every
+prime \(p\mid n\). The integer one is included by convention.
+A 2-full integer is also called powerful. Erd\H{o}s problem 366
+\cite{EP366,Erdos1976} asks if a powerful positive integer can
+have a cube-full successor. The direction matters:
+\(8,9\) and \(12167,12168\) are examples in the opposite direction.
+Write
+\[
+ A=n,\qquad B=n+1,\qquad H=\log B,
+\]
+where \(A\) is powerful and \(B\) is 3-full. Logarithms are
+natural, and all finite decimals used as bounds are rational numbers.
+
+\begin{theorem}[Conditional nonexistence]\label{thm:main}
+Assume the spectral comparison for nonrational marks of
+\cite[Theorem 3.3]{Height} and the associated local estimates
+specified in Section~\ref{sec:spectral}. Assume also the correctness
+of the exhaustive computation through \(B=10^{31}\) reported
+in \cite{Jain}. Then there is no positive powerful integer \(n\)
+such that \(n+1\) is 3-full.
+\end{theorem}
+
+\begin{theorem}[The large range]\label{thm:large}
+Under the spectral and local comparison inputs in
+Section~\ref{sec:spectral}, no powerful \(A\) and 3-full \(B=A+1\)
+satisfy \(B\ge 10^{31}\).
+\end{theorem}
+The proof of Theorem~\ref{thm:large} is computer-assisted. Its finite
+checks are included in the accompanying verification files; the
+computation in \cite{Jain} itself has not been rerun here. The
+spectral theorem is taken from a recent preprint, not independently
+proved or formally verified by this work. Accordingly we do not
+assert an unconditional resolution independently of those inputs.
+
+\paragraph{Revision and scope.}
+This revision responds to the partial review of submission
+\href{https://erdosproblemaday.com/submission/qdxd23}{qdxd23}
+(18 December 2026). The review reproduced the constants, family
+classification, pure-cube calculation, and synthetic sieve tests,
+but did not check the analytic reduction or rerun the full search.
+We retain the conditional status of the claim. The finite
+exclusion of the explicit ranges in Appendix~\ref{app:ranges}
+does not require the spectral theorem; the assertion that all
+counterexamples lie in those ranges does.
+
+\paragraph{Proof outline.}
+For \(s^2=-A\), consider \(x^4-6x^2-8sx-3=0\).
+Both signs of \(s\) give eight roots. At a good prime dividing \(B\)
+one root approaches each type of rational flag to depth \(v_p(B)\);
+six roots are harmless at weight zero. At infinity six roots have
+size comparable to \(A^{1/6}\), and two to \(A^{-1/2}\). A balanced
+height on cubic roots of \(x/3\) has coefficient \(1/12\) in \(H\).
+A mixture of first- and second-order frequencies yields a larger
+local coefficient \(K=0.09932775\). Its difference from \(1/12\)
+gives a height bound. The excess at prime orders larger than three
+is retained and makes the subsequent computation tractable.
+
+\section{The Laurent cover and its marks}\label{sec:cover}
+Fix \(s^2=-A\) and write
+\[
+ h(x)=x^3-6x-3/x,\qquad Q_s(X)=X^4-6X^2-8sX-3.
+\]
+The roots \(\mathcal X\) of \(Q_sQ_{-s}\) are nonzero and satisfy
+\begin{equation}\label{eq:laurent}
+ h(x)^2=-64A,\qquad (x^2-1)^3(x^2-9)=-64Bx^2 .
+\end{equation}
+The second identity follows by expansion. The quartics have no
+common root since \(s\ne0\). At a root,
+\(xQ_s'(x)=12(x^2+2sx+1)\). If the derivative vanishes,
+eliminating \(s\) gives \((x^2-1)^2=0\), forcing \(B=0\).
+Hence all eight roots are distinct.
+
+\begin{lemma}[Kummer description]\label{lem:kummer}
+Choose \(\beta^3=B\), a primitive cube root of unity \(\zeta\),
+and \(u_j^2=1-\zeta^j\beta\) for \(j=0,1,2\).
+Then
+\[
+ \mathcal X=\{\varepsilon_0u_0+\varepsilon_1u_1+
+ \varepsilon_2u_2:\ \varepsilon_j\in\{1,-1\}\}.
+\]
+\end{lemma}
+\begin{proof}
+The three squares have elementary symmetric functions \(3,3,1-B\).
+For any choice of signs put \(x=\sum_j\varepsilon_ju_j\)
+and \(P=\prod_j\varepsilon_j u_j\). Squaring twice yields
+\((x^2-3)^2=12+8Px\); in particular \(x\ne0\),
+\(h(x)=8P\), and \(P^2=-A\). Equality of two different signed
+sums would give a vanishing single root, equality up to sign of
+two roots, or a vanishing three-term signed sum. The first two
+are excluded by \(AB\ne0\), and the third by the same quartic
+identity at zero.
+\end{proof}
+
+Set \(t=x/3\). For each of its three cubic roots \(U\) take
+\[
+ P_U=[1-U:\zeta-\zeta^2 U].
+\]
+We average over these 24 marks in a common finite Galois
+extension of \(\Q\). Call \(P_\omega\) with \(\omega^3=1\)
+a short flag and with \(\omega^3=-1\) a long flag.
+They are rational: the primitive rows are respectively
+\((0,1),(1,-1),(1,0)\) and \((2,-1),(1,1),(1,-2)\).
+These are the six flags of \cite[Section 4]{Beal}.
+
+\begin{lemma}\label{lem:nonrat}
+For \(B\ge10^{31}\), none of the 24 marks is rational.
+\end{lemma}
+\begin{proof}
+The inverse transformation is defined over \(\Q(\zeta)\).
+If \(P_U\) is rational, conjugation, which sends \(P_U\)
+to \(P_{1/\bar U}\), implies \(|U|=1\). Thus \(|x|=3\)
+and \(8\sqrt A=|h(x)|\le27+18+1=46\), a contradiction.
+\end{proof}
+
+\section{Spectral comparison and normalization}\label{sec:spectral}
+\subsection{Numbered external inputs and hypotheses}\label{sec:inputs}
+Both manuscripts are pinned to the repository revision
+\texttt{d8a83e95f278}. The analytic assumptions used here are
+the following, not the main assertion of Beal's conjecture.
+\begin{enumerate}
+\item \cite[Theorem 3.3]{Height} (unrestricted weights for
+nonrational marks): a finite Galois field, a real determinant-one
+metric, a compactly supported nonnegative integer step profile,
+nonrational algebraic marks, rational primitive flag bases and
+finitely supported nonnegative weights. In the notation of that
+paper, with \(\mathcal G=\sum_v n_v G_v\), \(R=\int a\,dR\),
+and \(B(a)=\int a(z)\,dz/z\), the assumed bound is
+\[
+ \mathcal G\le\int a(z)h(P(z))\,dR(z)
+ +\tfrac12(C_P+D_P)
+ +\sum_v n_v w_v\max\{h(\alpha_v),-B(a)/2\}.
+\]
+Theorem 2.1 of that paper is the stable-data version; we
+require Theorem 3.3 rather than assume stability.
+\item \cite[Lemmas 2.2 and 2.4 and Eq. (2.7)]{Height}:
+pivot existence and order independence, separation into groups,
+and isolated one- and two-layer bounds, for a primitive local
+representative \([\alpha_v+r\beta_v]\), \(v(r)\ge c\ge0\),
+\(v(\partial r)\ge d\), \(d\le c\).
+Use the scalar contact in Eq. (2.2) and the archimedean forms
+in Eqs. (2.3)--(2.4), without dropping any cross-slot contact.
+\item \cite[Lemma 4.1]{Beal}: the first-order coefficient
+rules, integrality over unramified extensions, and estimates
+in finite tame extensions. We apply the tame estimate only
+in a subfield containing the particular argument; the full
+Galois field need not be tame. At wild primes we use the
+polynomial and bracket rules directly (Section~\ref{sec:local}).
+\item \cite[Lemma 4.2(i),(ii), Eqs. (4.10)--(4.11)]{Beal}:
+disjoint pairs of slots of orders \((2,1)\) and \((2,2)\),
+with the lower base frequency \(1<u<p\) and upper frequency
+\(pu\). We use the specialization \(w=c=0\), \(d=-e\le0\);
+all endpoints have measure zero. The numerical constants of
+Lemmas 5.1--5.2 of that paper are for different profiles and
+are not imported here. Superadditivity and the pair integrals
+are evaluated anew.
+\end{enumerate}
+The relevant numbering in the Beal manuscript is Section 4,
+not Section 5 as stated in the first version of our paper.
+
+\paragraph{Checking the global hypotheses.}
+Let \(E\) be a finite Galois extension of \(\Q\) containing
+\(s,\zeta\), all eight roots \(x\), and all 24 cubic roots \(U\).
+For each fixed mark \(P_U\), take the same constant mark on
+all occupied frequencies. Lemma~\ref{lem:nonrat} proves
+nonrationality; averaging separate inequalities for these marks
+does not require a variable-mark theorem. Each flag row listed
+in Section~\ref{sec:cover} is primitive over \(\Z\) and hence
+extends to a basis of \(\Z^2\) by B\'ezout. At weight zero one
+can use a coordinate flag whenever the corresponding integral
+chart is needed. The chosen weights are nonnegative and
+supported only at 2, 3 and primes dividing \(B\).
+The profile below has compact support in \([1,4]\).
+The real Gram matrix below is positive definite with determinant
+one, hence is \(LL^{\mathsf T}\) for some \(L\in\mathrm{SL}_2(\mathbb R)\).
+The flag heights are positive; thus the capped charge in
+Theorem 3.3 equals the actual height. These checks explicitly
+verify the hypotheses of the assumed comparison. They do not
+constitute an independent proof of Theorem 3.3.
+
+Use the real norm on rows with Gram matrix
+\[
+ \frac{2}{\sqrt3}\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+It has determinant one. The rows \((1,\zeta),(1,\zeta^2)\)
+are orthogonal and both have squared length \(\sqrt3\).
+At finite places use the maximum norm. Write \(h(P)\) for the
+associated absolute height. The short and long flag heights are
+\[
+ S_0=\tfrac12\log2-\tfrac14\log3,\qquad
+ S_1=\tfrac12\log2+\tfrac14\log3.
+\]
+Both are positive, so the cap on flag charge in the
+unrestricted-weight comparison leaves them unchanged.
+
+\subsection{The profile and charge}
+Let \(a(z)=1\) on \([1,11/10)\cup[3,4)\),
+\(a(z)=2\) on \([11/10,3)\), and zero elsewhere.
+Set
+\[
+ dR(z)=dz/z^2,\qquad R=\int a(z)\,dR(z)=\frac{175}{132}.
+\]
+Write \(\vpp(p)=1\) for the local normalized valuation.
+A flag coordinate \(r\) with \(\vpp(r)\ge c\ge0\) and
+first-order coefficient \(\vpp(\D r)\ge d\), \(d\le c\),
+has the isolated-layer bounds
+\[
+ I_1(y)=\min(y/2,c-y/2),\quad
+ I_2(y)=\min(y,d,2c-y),\quad I_0(y)=0.
+\]
+Here \(\D\) is the first-order algebraic-lift coefficient
+relative to the multiplicative bracket, as defined in
+\cite{Beal}. Bounds with \(d\le c\) are intrinsic.
+Define scores in units of \(\log p\), normalized for twice
+the height comparison:
+\begin{equation}\label{eq:score}
+ L_j(c,d;w)=\frac{2}{R}
+ \left(\int I_{a(z)}(wz)\frac{dz}{z^2}-S_j w\right),
+ \qquad w\ge0 .
+\end{equation}
+Isolation provides a valid lower bound even if some slots have
+the same base frequency.
+
+For each mark and finite place choose a rational flag and weight.
+Let \(b_v\) be a lower bound on the normalized pivot sum
+minus flag charge, as in \eqref{eq:score} or a joint variant.
+The source comparison and nonrationality give
+\begin{equation}\label{eq:spectral}
+ \sum_p\sum_{v\mid p}n_v b_v\log p
+ \le 2h(P)+K_{\mathrm{mix}},\qquad
+ n_v=\frac{[E_v:\Q_p]}{[E:\Q]} .
+\end{equation}
+The constant is the full scalar contact plus archimedean forms,
+with reflection signs replaced by \(+1\):
+\begin{equation}\label{eq:fee}
+ K_{\mathrm{mix}}=(C_P+D_++\sum_p C_p^0(a))/R .
+\end{equation}
+The sign between different intervals in \(C_P\) is \(+1\)
+because the mark is constant. Scalar contact occurs only at 2 and 3:
+\[
+ C_p^0(a)=\log p\int a(z)a(z/p)\,dR(z).
+\]
+There are no two occupied frequencies of ratio \(p^k\), \(k\ge2\),
+except on a null set. Only finitely many weights are nonzero.
+
+\subsection{Zero-weight pairs}
+When the derivative valuation is at least \(-e\) for \(e\ge0\),
+isolation at weight zero gives 0 and \(-e\) in orders 1 and 2.
+The two-frequency lemma of \cite[Lemma 4.2(i),(ii)]{Beal} replaces
+a pair of orders \((2,1)\) by the bound \(\min(0,-e+1/p)\),
+and a pair \((2,2)\) by \(\min(0,(2-(p+1)e)/p)\),
+against the lower-frequency measure.
+For our profile at 2 the disjoint pairs have lower intervals
+\([11/10,3/2)\), \([3/2,2)\) of types \((2,2),(2,1)\);
+at 3 the interval \([11/10,4/3)\) has type \((2,1)\).
+Comparing with isolation gives the scores
+\begin{align}
+ O_2(e)&=\frac2R\left[-\frac{19e}{33}
+ +\frac8{33}\min(1,3e/2)+\frac16\min(1/2,e)\right],\label{eq:o2}\\
+ O_3(e)&=\frac2R\left[-\frac{19e}{33}
+ +\frac7{44}\min(1/3,e)\right].\label{eq:o3}
+\end{align}
+Indeed the total order-two measure is
+\(10/11-1/3=19/33\). At 2 the measures of the two lower
+intervals are \(10/11-2/3=8/33\) and \(2/3-1/2=1/6\);
+at 3 the relevant measure is \(10/11-3/4=7/44\).
+The isolated sum for a pair \((2,1)\) is \(-e\), and for
+\((2,2)\) is \(-e-e/p\). Subtracting these from the respective
+joint lower bounds gives the savings
+\(\min(e,1/p)\) and \(\min((1+1/p)e,2/p)\).
+All pairs are disjoint within each base-frequency orbit; outside
+them isolation suffices by the separation estimate.
+The scalar contact in \eqref{eq:fee} is unchanged.
+
+\subsection{Finite content and the mean height}
+Put \(\rho=\zeta-\zeta^2\). For the row
+\(L(U)=(1-U,\zeta-\zeta^2U)\) the minimum valuation is
+\[
+ \min(0,\vpp(U))+e(U),\quad
+ e(U)=\begin{cases}
+ \min(1/2,\vpp(1-U)),&p=3,\ \vpp(U)\ge0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+This follows from \(L(U)_2=\zeta^2(1-U)+\rho\).
+By orthogonality and the product formula, since \(U^3=t\),
+\begin{align*}
+ 2h(P_U)={}&\tfrac12\log3+
+ \avg{\log(|t|^{1/2}+|t|^{-1/6})}_{\!\infty}\\
+ &+\sum_p\sum_{v\mid p}n_v
+ \left(\frac{\vpp(t)}6-2\min(0,\vpp(U))-2e(U)\right)\log p .
+\end{align*}
+Use the adjusted score
+\begin{equation}\label{eq:adjust}
+ g_v=b_v+2\min(0,\vpp(U))+2e(U)-\vpp(t)/6 .
+\end{equation}
+Average over all 24 marks and places over \(p\), obtaining \(g_p\).
+Since the local roots are counted once each, this gives
+\begin{equation}\label{eq:global}
+ \sum_p g_p\log p\le
+ \tfrac12\log3+\avg{\log(|t|^{1/2}+|t|^{-1/6})}+K_{\mathrm{mix}} .
+\end{equation}
+
+\begin{lemma}[Archimedean estimate]\label{lem:arch}
+If \(B\ge10^{31}\), the right side of \eqref{eq:global} is
+at most \(H/12+C_*\), where
+\[
+ C_*=\tfrac12\log2+\tfrac18\log3+0.005+K_{\mathrm{mix}}.
+\]
+\end{lemma}
+\begin{proof}
+For each quartic Rouch\'e's theorem on circles of radii
+\(A^{-1/2}\), \(A^{1/6}\) and \(2.001A^{1/6}\) gives
+respectively one, one and four roots inside. On the first
+two circles \(-8sX\) dominates the other terms; on the last
+circle \(X^4\) dominates, using \(A\ge10^{31}-1\).
+For the small root, the quartic gives
+\((3-7/A)/(8\sqrt A)\le|x|<A^{-1/2}\).
+For a large root \(A^{1/6}<|x|<2.001A^{1/6}\).
+Rewrite the logarithm in \eqref{eq:global} as
+\(\frac12\log|t|+\log(1+|t|^{-2/3})\) on large roots and
+\(-\frac16\log|t|+\log(1+|t|^{2/3})\) on small roots.
+Averaging six large and two small roots yields at most
+\[
+ \frac{\log A}{12}+\frac12\log2-\frac38\log3+0.005.
+\]
+Indeed the large-radius relative error costs at most
+\(\frac12\log(2.001/2)<0.00025\) and the large-root logarithmic
+correction is less than \((3/A^{1/6})^{2/3}<0.001\).
+The small-root lower bound has relative error at most \(7/(3A)\)
+and \(|t|^{2/3}<0.001\). These errors total less than 0.005.
+Use \(\log A<H\).
+\end{proof}
+
+\section{Local coefficients of the cover}\label{sec:local}
+\subsection{First-order rules and the scaled sum rule}
+We use \cite[Lemma 4.1]{Beal}, whose proof is printed in the
+source manuscript. For clarity we spell out the portion needed
+here. Fix the multiplicative bracket of \(p\), write
+\(\xi=p-\langle p\rangle\), and work in
+\(A_{\inf}[1/p]/(\xi^2)\), whose reduction is \(\mathbb C_p\).
+The unique algebraic lift (obtained by separable root lifting)
+has the form \(\widetilde r=\langle r\rangle+\xi\partial r\).
+The square-zero kernel gives the product rule for compatible
+brackets, and the quotient rule for nonzero arguments.
+The ratio of any two brackets for \(r\ne0\) is in
+\(1+\xi A_{\inf}\), so changing the bracket changes
+\(\partial r\) by an element of \(r\mathcal O_{\mathbb C_p}\).
+In particular it changes \(\partial\log r=\partial r/r\)
+only by an integral element. For integral \(r_i\) with
+\(\sum r_i=0\), the sum of their brackets is in
+\(\xi A_{\inf}\), whence \(\sum\partial r_i\) is integral.
+
+\begin{lemma}[Scaled sum rule]\label{lem:scaled}
+For nonzero algebraic terms \(M_i\) with \(\sum_i M_i=0\),
+and any choices of their brackets,
+\[
+ v\left(\sum_i\partial M_i\right)\ge\min_i v(M_i).
+\]
+Consequently the error in formal differentiation of a polynomial
+identity with bracket-dependent coefficients is bounded below
+by the minimum valuation of its nonzero monomials (including
+the coefficients).
+\end{lemma}
+\begin{proof}
+Choose \(b\ne0\) with \(v(b)=\min_i v(M_i)\), for example a
+term attaining the minimum. Choose a bracket of \(b\) and use
+\(\langle M_i/b\rangle=\langle M_i\rangle/\langle b\rangle\).
+These quotients are integral brackets by the valuation-ring
+property of the tilt. Apply the integral sum rule to
+\(\sum_i M_i/b=0\). Compatible quotient rules give
+\[
+ \sum_i\partial(M_i/b)
+ =b^{-1}\sum_i\partial M_i-b^{-2}\partial b\sum_iM_i
+ =b^{-1}\sum_i\partial M_i .
+\]
+The left side is integral, proving the claim. Any bracket
+change contributes an error of valuation at least that of the
+term. For a polynomial use compatible products of the brackets
+of its arguments and coefficient factors.
+\end{proof}
+For reference, the tame estimate in Lemma 4.1 follows by first
+lifting unramified integral elements using their separable
+reductions (their coefficients are integral). In a tame field
+of ramification index \(e_0\), an Eisenstein uniformizer
+\(\pi_0\) has minimal-polynomial derivative of valuation
+\(1-1/e_0\); its leading derivative term has this valuation
+since \(p\nmid e_0\). Differentiating the polynomial identity
+gives \(v(\partial\pi_0)\ge-1+1/e_0\). Express integral
+elements as polynomials in \(\pi_0\) over the unramified base,
+and factor a nonzero element into a uniformizer power and
+a unit to obtain the logarithmic estimate. Thus in a tame
+extension of ramification index \(e_0\) the local lemma gives
+\[
+ \vpp(\D\log r)\ge-1,\qquad
+ \vpp(\D r)\ge\max(-1+1/e_0,\vpp(r)-1)
+\]
+where the logarithmic estimate holds for nonzero \(r\)
+and the second for integral \(r\). Unramified integers have
+integral derivative. The description here assumes the source
+Fontaine-ring and algebraic-lift construction; it is not a
+construction of that ring or a proof of the global comparison.
+For a positive integer \(N\) of order \(m=v_p(N)>0\),
+\begin{equation}\label{eq:integer}
+ \vpp(\D N)\ge\min(m,m-1+v_p(m)).
+\end{equation}
+Indeed write \(N=p^m a\) with \(a\) an integer unit and use
+\(\D(p^m)=mp^{m-1}\D p\) up to an error of valuation at least \(m\),
+with \(\D p=1\) for the fixed bracket defining \(\xi\).
+
+The determinant of primitive rows gives the contact with \(P_\omega\)
+as
+\[
+ \vpp(U-\omega)-\min(0,\vpp(U))+\vpp(\rho)-e(U)-e(\omega).
+\]
+At a positive contact, complete the integral flag row to a
+unimodular basis and use the quotient coordinate with unit
+denominator. Away from 3 the chart is an integral fractional
+linear change with unit derivative near the contact, preserving
+bounds \(d\le c\). At weight zero any unimodular chart with
+integral parameter suffices.
+
+\subsection{Good primes}
+\begin{lemma}\label{lem:good}
+For \(p\ge5\) and \(m=v_p(B)>0\), two of the eight \(x\)-branches
+give simple contacts, one short and one long, with data
+\((c,d)=(m,m-1)\) on each of the three cubic roots above them.
+The other six branches have integral derivatives in suitable
+charts. When \(m=0\), all eight branches have this last property.
+\end{lemma}
+\begin{proof}
+All \(x\)-roots are units. If \(p\mid B\), then \(s\equiv\eta\)
+for \(\eta=\pm1\), and the reduced quartic has triple root
+\(-\eta\) and simple root \(3\eta\). On the simple branch
+\eqref{eq:laurent} gives \(\vpp(x-3\eta)=m\); on triple branches
+\(\vpp(x+\eta)=m/3\). The fields generated successively by
+the square, quartic and cubic roots are tame at \(p\ge5\),
+since individual extension degrees are at most four.
+The tame bound gives derivative depth \(m-1\) at the simple
+contact and integral derivatives for the triple branches,
+since \(m\ge3\). Taking cubic roots and changing flag charts
+preserves these bounds. Negating \(s\) negates \(x\), exchanging
+the two types of flags.
+If \(p\nmid B\), the elimination in Section~\ref{sec:cover}
+shows that the quartic has no repeated root on reduction.
+Because \(A\) is powerful, \(v(s)=v_p(A)/2\) is either zero
+or at least one. The square-root field is tame and the
+unramified case applies when \(A\) is a unit. Hence
+\(v(\partial s)\ge0\); equivalently differentiate \(s^2=-A\)
+using \eqref{eq:integer} (unit case by unramifiedness). The unit polynomial derivative
+gives integral \(\D x\), which persists in the cubic equation and
+an integral chart.
+\end{proof}
+
+\subsection{The dyadic prime}
+Write \(m=v_2(B)\). All \(x,U\) are units, so the adjustment
+\eqref{eq:adjust} vanishes.
+If \(m=0\), then \(v_2(A)\ge2\), \(\vpp(s)\ge1\), and
+\(\vpp(\D s)\ge-1\). Put \(u=x-1\); the equation is
+\[
+ u^4+4u^3-8(1+s)(u+1)=0.
+\]
+The Newton polygon gives \(\vpp(u)=3/4\).
+The polynomial derivative has valuation 3, the derivative
+of the varying coefficients and the weighted error have
+valuation at least 2. Thus \(\vpp(\D u)\ge-1\) and the same
+holds after extracting cubic roots and choosing a chart.
+Use \(O_2(1)\).
+
+For \(m\ge3\), choose \(\eta=\pm1\) such that \(w=s-\eta\)
+has valuation \(m-1\) and \(s+\eta\) valuation 1.
+Put \(u=x+\eta\), \(C=8w\). Then
+\begin{equation}\label{eq:dyad}
+ w^2+2\eta w=-B,\qquad u^3(u-4\eta)=C(u-\eta).
+\end{equation}
+For the first relation the coefficient of \(\partial w\)
+is \(2(w+\eta)=2s\), of valuation one. The varying
+coefficient \(2\eta\) contributes valuation at least \(m-1\);
+\(v(\partial B)\ge m-1\) by \eqref{eq:integer}, and the scaled
+error has valuation at least \(m\). Thus \(v(\partial w)\ge m-2\).
+As \(C=-4B/((s+\eta)/2)\) and the denominator equals
+\(\eta+w/2\), it is a unit with integral derivative:
+\(\vpp(\D(w/2))\ge m-3\).
+Using \eqref{eq:integer} and \(\vpp(\D4)\ge2\) gives
+\[
+ \vpp(C)=m+2,\qquad
+ \vpp(\D C)\ge m+2-\mone_{m\text{ odd}}.
+\]
+The polynomial in \(u\) has coefficients at abscissae
+\(0,1,3,4\) with respective valuations \(m+2,m+2,2,0\).
+Its lower Newton polygon gives
+\(r=\vpp(u)=(m+2)/4\) for \(m=3,4,5\), \(r=2\) for \(m=6\),
+and one root with \(r=2\) and three with \(r=m/3\) for \(m\ge7\).
+The polynomial derivative in \(u\) has valuation \(2+2r\),
+as \(u-3\eta\) is a unit and \(m+2>2+2r\). Therefore
+\[
+ \vpp(\D u)\ge
+ \min(m+2-\mone_{m\text{ odd}},2+3r)-2-2r.
+\]
+On the simple branch for \(m\ge7\),
+\(u-4\eta=C(u-\eta)/u^3\) has valuation \(m-4\) and
+derivative valuation at least \(m-5\). Indeed
+\(\vpp(\D u)\ge2\) implies \(\vpp(\D\log u)\ge0\),
+and \(\vpp(\D\log C)\ge-1\).
+On the other branches \(r>2\) gives \(\vpp(u-4\eta)=2\).
+For \(m=6\) that valuation is at least 2.
+Now \(t-\eta=(u-4\eta)/3\).
+For \(m\ge4\) the preceding bounds give integral \(\partial t\)
+and hence integral \(\partial U\) from \(U^3=t\) at 2.
+For \(\omega^3=\eta\) the factor
+\(U^2+\omega U+\omega^2\) is a unit when \(U\equiv\omega\);
+its coefficient derivative is integral. Factor
+\(t-\eta=(U-\omega)(U^2+\omega U+\omega^2)\).
+Compatible quotient rules preserve the positive derivative
+depth (errors have valuation at least the valuation of the
+quotient), even when direct addition would lose precision.
+Likewise the flag coordinate is a unit multiple of
+\(U-\omega\) with integral unit derivative at 2.
+For \(m=3\) only the nonpositive derivative bound and weight zero
+are used. This yields the following permissible flag data. The signs of
+\(s\) exchange the short and long flags.
+\[
+ \begin{array}{cccl}
+ \toprule
+ m&c&d&\text{branches per quartic}\\\midrule
+ 3&5/4&-1/2&4\\
+ 4&3/2&1&4\\
+ 5&7/4&1/2&4\\
+ 6&2&2&4\\
+ 7&2&4/3&3\\
+ 7&3&2&1\\
+ \ge8&2&2&3\\
+ \ge8&m-4&m-5&1\\\bottomrule
+ \end{array}
+\]
+For \(m=3\) use zero weight and \(O_2(1/2)\); for the others
+use \eqref{eq:score}.
+
+\subsection{The prime three}
+\paragraph{If \(3\mid A\).}
+Here \(v_3(A)\ge2\), and all eight roots have valuation \(1/4\)
+by the quartic Newton polygon. The field of \(s,x\) is tame:
+over \(\Q_3(s)\) the quartic has degree at most four, and the
+denominator of the valuation forces relative ramification
+index divisible by two or four, hence not by three.
+The identity
+\[
+ t=(x^4/3)/x^3,\qquad x^4/3=1+2x^2+(8/3)sx
+\]
+gives \(\vpp(\D\log t)\ge-3/4\). In fact \(s/3\) is integral
+with derivative valuation at least \(-1/2\) in the at-most
+quadratic field of \(s\). Also \(v(\partial x)\ge v(x)-1=-3/4\)
+by the tame logarithmic estimate, regardless of the exact
+ramification index of the joint field. The products \(x^2\)
+and \((s/3)x\), and the scaled sum rule, give valuation at
+least \(-3/4\) for the derivative of the displayed unit
+\(x^4/3\). Finally \(\partial\log(x^3)\) is integral since
+\(v(3)=1\) and \(v(\partial\log x)\ge-1\).
+Here \(\vpp(t)=-3/4\). Put \(V=1/U\); then
+\(\vpp(V)=1/4\) and \(\vpp(\D V)\ge-3/2\) by differentiation
+of \(V^3=1/t\). Consequently the integral coordinate
+\[
+ \frac{\zeta V-\zeta^2}{V-1}
+ =\zeta^2+\frac{(\zeta-\zeta^2)V}{V-1}
+\]
+has derivative valuation at least \(-1\), using
+\(v(\rho)=1/2\) and \(v(\partial\rho),v(\partial\zeta^2)\ge-1/2\)
+in the tame quadratic cyclotomic field. Explicitly, the derivative
+of \(\rho V/(V-1)\) has terms with valuations bounded by
+\(v(\partial\rho)+v(V)\) and
+\(v(\rho)+v(\partial V)\) from below (the denominator is a
+unit), plus integral errors. The same estimate with
+\(v(V)=1/3, v(\partial V)\ge-5/3\) below gives \(-7/6\). The adjustment is \(-3/8\), so use
+\(O_3(1)-3/8\).
+
+\paragraph{If \(3\nmid AB\).}
+Six roots have valuation zero and two valuation one.
+For unit roots, \(x^2\equiv-1\) on reduction; hence
+\(xQ_s'=12(x^2+2sx+1)\) has valuation 1. The first-order
+polynomial rule gives \(\vpp(\D x)\ge-1\) and
+\(\vpp(\D\log t)\ge-1\).
+Since \(\vpp(t)=-1\), the inverse cubic root has
+\(\vpp(V)=1/3\) and \(\vpp(\D V)\ge-5/3\).
+The preceding chart gives derivative valuation at least
+\(-7/6\), with adjustment \(-1/2\).
+The two other roots satisfy
+\[
+ 27t^4-18t^2-8st-1=0.
+\]
+The unit root in each quartic is unramified (the reduced
+equation is linear over the unramified field of \(s\)), and
+does not reduce to \(\pm1\), since \(s^2\equiv-1\).
+Thus \(\D U\) has valuation at least \(-1\); the integral
+chart with denominator \(1-U\) gains the factor \(\rho\),
+so derivative valuation is at least \(-1/2\) with no
+adjustment. The mean bound is
+\[
+ \tfrac34(O_3(7/6)-1/2)+\tfrac14 O_3(1/2).
+\]
+
+\paragraph{If \(3\mid B\).}
+Let \(m=v_3(B)\ge3\). Again six roots are units and two have
+valuation one. For unit roots \(y=x^2-1\) has valuation \(m/3\)
+by \(y^3(y-8)=-64B(y+1)\). The logarithmic derivative relation is
+\[
+ \left(\frac3y+\frac9{(y-8)(y+1)}\right)\D y
+ =\D\log B+\text{an integral error}.
+\]
+The denominators \(y-8,y+1\) are units. The coefficient on
+the left has valuation \(1-m/3\); the right at least \(-1\).
+Thus \(\vpp(\D y)\ge m/3-2\), \(\vpp(\D x)\ge-1\).
+These six roots have the same adjusted zero-weight score as
+the unit roots in the previous case.
+
+The two simple roots in \(t\) are unramified units with
+\(\vpp(t-\eta)=m\), \(\eta=\pm1\): the unit derivative of
+the polynomial in \(t\) above, evaluated at the appropriate
+sign, and \(\vpp(s-\eta)=m\) give this depth.
+The cubic roots consist of \(\eta(1+3z)\) in the unramified
+field and its multiples by \(\zeta,\zeta^2\).
+Indeed after dividing \((1+3z)^3-1\) by 9 the polynomial
+\(z+3z^2+3z^3\) has unit derivative. This gives contact depth
+\(m-1\) from \(\omega\) before normalization.
+For \(\omega^3=1\), both \(e(U), e(\omega)\) equal \(1/2\);
+for \(\omega^3=-1\) both vanish. The determinant formula
+therefore gives short \(c=m-3/2\) and long \(c=m-1/2\).
+These cubic roots lie in the compositum of the unramified
+field and \(\Q_3(\zeta)\) (ramification index 2); the flag
+coordinate is in that tame field. Hence \(d=c-1\) is allowed
+by the logarithmic estimate of Lemma 4.1.
+Adjustments are respectively \(+1\) and 0. The mean bound is
+\begin{equation}\label{eq:threegain}
+ \tfrac34(O_3(7/6)-1/2)+
+ \tfrac18\bigl(L_0(m-3/2,m-5/2;w_0)+1+
+ L_1(m-1/2,m-3/2;w_1)\bigr).
+\end{equation}
+
+\section{The prime-exponent inequality}\label{sec:profile}
+Set
+\[
+ k_0=\frac{1.678968}{3},\quad
+ k_1=\frac{0.704898}{3},\quad
+ K=\frac{k_0+k_1}{8}=0.09932775,\quad
+ \alpha=K-\tfrac1{12}>0.
+\]
+The rational weights \(w_0=1.431,w_1=0.942\) give
+\[
+ L_0(3,2;1.431)>1.678968,\qquad
+ L_1(3,2;0.942)>0.704898.
+\]
+To make these evaluations checkable by hand, write
+\(J(a,b;l,h)=a\log(h/l)+b(1/l-1/h)\).
+For \(w=1.431\) the uncharged integral in \eqref{eq:score} is
+\begin{align*}
+ &J(w/2,0;1,11/10)+J(w,0;11/10,2/w)\\
+ &\quad+J(0,2;2/w,4/w)+J(-w,6;4/w,3)
+ +J(-w/2,3;3,4).
+\end{align*}
+For \(w=0.942\) it is
+\begin{align*}
+ &J(w/2,0;1,11/10)+J(w,0;11/10,2/w)\\
+ &\quad+J(0,2;2/w,3)
+ +J(w/2,0;3,3/w)+J(-w/2,3;3/w,4).
+\end{align*}
+Subtract \(S_j w\) and multiply by \(2/R=264/175\).
+Using the rational log bounds below gives respectively
+\((1.67896831948,1.67896831949)\) and
+\((0.70489828220,0.70489828221)\), strictly above the stated
+rational lower bounds. Each flag accounts for three of the
+24 marks, hence the good-prime average at order 3 is
+at least \((1.678968+0.704898)/8=3K\).
+The function \(L_j\) is positively homogeneous and superadditive
+in \((c,d,w)\): a minimum of linear functions is superadditive,
+and integration and subtraction of a linear charge preserve
+that property. Define for \(m\ge3\)
+\[
+ E(m)=\frac18\sum_{j=0}^1\max_{w\ge0}L_j(m,m-1;w)-Km .
+\]
+The maxima exist because the score is continuous and eventually
+decreases linearly as \(w\) increases. Scaling the data for
+\(m=3\) by \(m/3\) and using \(2m/3\le m-1\) gives \(E(m)\ge0\).
+By superadditivity with \((c,d)=(1,1)\) and weights
+\((0.506,0.3845)\), we obtain
+\[
+ E(m+1)-E(m)\ge \tfrac18\sum_j L_j(1,1;w_j)-K
+ >0.01657779 .
+\]
+Here and in the rest of this section the numerical comparisons
+are certified by the rational interval calculation below.
+In particular evaluations at the indicated weights yield
+\[
+ \begin{array}{crrc}
+ \toprule
+ m&w_0&w_1&\text{lower bound for } E(m)\\\midrule
+ 4&1.960&1.332&0.02720168\\
+ 5&2.479&1.775&0.05022590\\
+ 6&2.994&2.218&0.07155197\\\bottomrule
+ \end{array}
+\]
+Lemma~\ref{lem:good} now gives \(g_p\ge Km+E(m)\) for
+\(p\ge5\) dividing \(B\), and \(g_p\ge0\) otherwise.
+
+\subsection{Bad-prime loss table}
+For \(p=2,3\) put \(W_p=Km-g_p\), \(m=v_p(B)\).
+The following are upward-rounded rational bounds, not fitted
+coefficients:
+\begin{table}[ht]
+\centering
+\begin{tabular}{cr@{\qquad}cr}
+\toprule
+\(v_2(B)\)&\(W_2\) at most&\(v_3(B)\)&\(W_3\) at most\\\midrule
+0&0.377143&0&1.163572\\
+3&0.332270&3&1.116115\\
+4&-0.198655&4&1.078090\\
+5&0.140203&\(\ge5\)&1.047909\\
+6&-0.331277&&\\
+7&-0.198655&&\\
+\(\ge8\)&-0.298122&&\\\bottomrule
+\end{tabular}
+\caption{Uniform upper bounds for the two bad-prime losses.}
+\label{tab:loss}
+\end{table}
+
+To specify the evaluations completely, at 2 for \(m=4,5,6\)
+use the weights \((0.716,0.471)\), \((0.493,0.296)\), \((1.012,0.769)\)
+respectively. For \(m=7\) use the \((2,4/3)\) data
+with weights \((0.954,0.628)\), and \((3,2)\) with
+\((1.431,0.942)\). For \(m\ge8\) use the \((2,2)\) data
+and the scaled \((m-4,m-5)\) data, the latter giving at least
+\((m-4)K\) in the mean. This bounds the loss by
+\(4K-\frac38\sum_j L_j(2,2;w_j)\).
+At 3 for \(m=3,4,5\) in \eqref{eq:threegain}, use weights
+\((0.438,0.745)\), \((1.153,1.138)\), \((1.698,1.553)\).
+For \(m\ge5\), adding one to \(m\) increases both contact and
+derivative depths by one; superadditivity with the \((1,1)\)
+weights bounds the increment in the mean gain below by more
+than \(K\). Hence the loss at \(m=5\) bounds all larger \(m\).
+For zero orders, the preceding zero-weight formulas apply.
+In particular the exact upper bounds from these formulas are
+\[
+\begin{aligned}
+ W_2(0)&\le -O_2(1)=66/175,\\
+ W_3(0)&\le\max\{3/8-O_3(1),\,
+ -\tfrac34(O_3(7/6)-1/2)-\tfrac14 O_3(1/2)\}\\
+ &=1629/1400.
+\end{aligned}
+\]
+Here the two expressions for \(W_3(0)\) coincide. Every other
+permitted order has a smaller certified bound than the
+corresponding zero-order bound, by the preceding evaluations
+and the monotone increment argument.
+
+\begin{proposition}[Profile inequality]\label{prop:profile}
+For \(B\ge10^{31}\) we have
+\begin{equation}\label{eq:profile}
+ \alpha H+\sum_{\substack{p\mid B\\p\ge5}}E(v_p(B))\log p
+ \le C_*+W_2\log2+W_3\log3 .
+\end{equation}
+In particular \(\log_{10}B<33.88349<34\).
+\end{proposition}
+\begin{proof}
+Insert the local lower bounds into \eqref{eq:global}
+and use Lemma~\ref{lem:arch}. Since \(\sum m\log p=\log B=H\),
+the coefficient on the left is \(K-1/12\).
+Here \(\alpha=191933/12000000\) exactly. Drop the nonnegative
+\(E\)-sum to obtain
+\[
+ \alpha H\le C_*+\frac{66}{175}\log2
+                     +\frac{1629}{1400}\log3.
+\]
+The following outward rational bounds follow from the log and
+constant evaluation described in Section~\ref{subsec:interval}:
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Enclosure or upper bound\\\midrule
+\(K_{\rm mix}\) & \([-0.780760691,-0.780751347]\)\\
+\(C_*\) & \([-0.291860565,-0.291851221]\)\\
+\(C_*+\tfrac{66}{175}\log2+\tfrac{1629}{1400}\log3\)
+ & \(<1.247878157\)\\
+\(34\alpha\log10\) & \(>1.252169183\)\\\bottomrule
+\end{tabular}
+\end{center}
+The sharper bound uses the unrounded exact zero-order losses,
+not a rounded display of the table. In particular
+\(34\alpha\log10-1.247878157>0.004291026\).
+The rational check also gives
+\(33.88349\alpha\log10>1.247878157\).
+Since \(H=\log B\), division by the positive \(\alpha\log10\)
+proves the asserted cutoff. No optimizer or float comparison
+is used. For continuity with the original certified family
+ranges we keep the weaker constant \(1.247878884\) in
+Section~\ref{sec:twists}; it is still a valid upper bound.
+\end{proof}
+
+\subsection{Exact evaluation of constants}\label{subsec:interval}
+Here are the formulas used by the verification script
+\texttt{check\_constants.py}. In reciprocal frequency take
+the three intervals \(J_i=[l_i,h_i]\) listed in increasing order:
+\[
+ (l_i,h_i,a_i)=(1/4,1/3,1),(1/3,10/11,2),(10/11,1,1).
+\]
+Write \(f(z)=z\log z\), \(f(0)=0\), and
+\(\Gamma=\gamma+\log(2\pi)\), where \(\gamma\) is Euler's constant.
+The forms of \cite{Height} become
+\begin{align*}
+ C_P={}&\tfrac12\sum_i a_i^2
+ [f(h_i)-f(l_i)-f(h_i-l_i)-(h_i-l_i)\Gamma]\\
+ &-\tfrac12\sum_{i<j}a_i a_j
+ [f(h_j-l_i)-f(l_j-l_i)-f(h_j-h_i)+f(l_j-h_i)],\\
+ D_+={}&\tfrac14\sum_{i,j}a_i a_j
+ [f(h_i+h_j)-f(h_i+l_j)-f(l_i+h_j)+f(l_i+l_j)],\\
+ C_p^0={}&\log p\sum_{i,j}a_i a_j
+ \max(0,\min(h_i,h_j/p)-\max(l_i,l_j/p)).
+\end{align*}
+These expressions give
+\(-0.780760691<K_{\mathrm{mix}}<-0.780751347\).
+For \(L_j\), subdivide the ordinary frequency interval at the
+breakpoints \(d/w,(2c-d)/w,c/w\) that lie inside it.
+On each piece the minimum is affine, \(az+b\), with integral
+\(a\log(h/l)+b(1/l-1/h)\) on \([l,h]\).
+At the positive weights in this paper all endpoints are rational.
+
+Every logarithm is evaluated by dyadic reduction to \(1\le x\le2\)
+and the rational bounds
+\[
+ \log x=2\sum_{j=0}^{39}\frac{z^{2j+1}}{2j+1}+R_x,
+ \quad z=(x-1)/(x+1),\quad
+ 0\le R_x\le \frac{2z^{81}}{81(1-z^2)}.
+\]
+For \(\pi\) the script uses Machin's formula
+\(16\arctan(1/5)-4\arctan(1/239)\) with the alternating-series
+remainder. For \(\gamma\) it uses
+\(H_N-\log N-1/N\le\gamma\le H_N-\log N\), \(N=100000\),
+bounding \(H_N=\sum_{k=1}^N1/k\) by fixed-point rational
+summation with a known total error. All subsequent comparisons
+are on rational endpoints, not floating-point approximations.
+The displayed numerical bounds can therefore be checked
+without assuming the correctness of a numerical optimizer.
+
+\section{Reduction to finitely many cube twists}\label{sec:twists}
+We first eliminate pure cubes separately.
+\begin{lemma}[Residual criterion]\label{lem:residual}
+If \(N\) is a positive integer all of whose prime divisors exceed
+\(P\ge1\), and \(N<P^5\), then \(N\) is powerful if and only if
+it is a square or a cube.
+\end{lemma}
+\begin{proof}
+If \(N>1\) is powerful, the sum of its prime exponents is at
+most four, as otherwise \(N>P^5\). Exponents are at least two.
+The possibilities are a single prime of order 2, 3 or 4, or
+two primes both of order 2. These are squares or cubes. The
+converse and \(N=1\) are immediate.
+\end{proof}
+
+\begin{lemma}[Pure cubes]\label{lem:cubes}
+There is no \(B=c^3\) with \(10^{31}\le B<10^{34}\) for which
+\(B-1\) is powerful.
+\end{lemma}
+\begin{proof}
+Factor \(B-1=(c-1)(c^2+c+1)\); the gcd of the two factors
+divides 3. For \(c\equiv1\bmod3\), the second factor has
+3-adic order exactly one. Otherwise it is coprime to 3.
+Thus the first factor must be of one of the forms
+\(a^2 b^3\) or \(3a^2b^3\), with \(b\) squarefree and in the
+second case \(3\nmid ab\).
+To justify completeness, a powerful integer has each even
+exponent represented by its square part, and each odd
+exponent at least three by a cube times a square. If the
+only exceptional exponent in \(c-1\) is \(v_3(c-1)=1\),
+remove this factor 3 and use the same representation.
+Conversely, we need only search a superset of the possible
+first factors.
+
+Since \(c<216000000000=6000^3\), enumerate the two forms with
+\(b\le6000\) and \(a^2 b^3\) bounded accordingly, retaining
+only \(10^{31}\le c^3<10^{34}\).
+Remove the factor 3 from \(Z=c^2+c+1\). For every prime
+\(p\le50000\) other than 3, reject if \(v_p(Z)=1\),
+otherwise remove the full prime power.
+The remaining \(N\) satisfies
+\(N\le Z<(216000000000)^2+216000000000+1<50000^5\).
+Lemma~\ref{lem:residual} is therefore exact for the remaining
+candidate. These loops are performed in \texttt{check\_cubes.cpp}
+using integer arithmetic. The counts are
+\[
+ \begin{array}{lr}
+ \toprule
+ \text{Enumerated first factors}&1\,324\,712\\
+ \text{In range}&906\,318\\
+ \text{Pass the test for primes through }100&415\,409\\
+ \text{Pass through }50000&184\,672\\
+ \text{Residual square or cube}&0\\\bottomrule
+ \end{array}
+\]
+In particular there is no solution in the enumerated superset.
+\end{proof}
+
+For a noncube \(B\), some order is not divisible by three.
+We shall first exclude certain bad-prime cases, using the
+unrounded scores (certified rational intervals) of
+Section~\ref{sec:profile}. At \(H_0=31\log10\), the RHS
+of \eqref{eq:profile} minus \(\alpha H_0\) is strictly negative
+if \(v_2(B)\ge4\), if \(v_3(B)\ge5\), or if
+\((v_2(B),v_3(B))=(3,4)\).
+For all remaining pairs, the upper bounds for the available
+surplus are:
+\begin{equation}\label{eq:budgets}
+ \begin{array}{ccr}
+ \toprule
+ m_2&m_3&b_{m_2,m_3}\\\midrule
+ 0&0&0.106196\\
+ 0&3&0.054059\\
+ 0&4&0.012285\\
+ 3&0&0.075093\\
+ 3&3&0.022955\\\bottomrule
+ \end{array}
+\end{equation}
+More precisely,
+\[
+ \alpha(H-H_0)+\sum_{p\ge5,\ p\mid B}E(v_p(B))\log p
+ \le b_{m_2,m_3}.
+\]
+These are rounded from the actual local scores, rather than
+from the six-decimal entries of Table~\ref{tab:loss}.
+The interval script \texttt{check\_classification.py} verifies
+each rejection and each upper bound.
+
+If \(m_3=4\), the available surplus \(0.012285\) alone implies
+\(H<32.7\log10\). Otherwise a noncube has a prime \(p\ge5\)
+of order at least four, since \(m_2,m_3\) are both zero or
+three. By the profile bound and the uniform constant,
+\[
+ 32.7\alpha\log10+0.02720168\log5-1.247878884>0.00019266.
+\]
+Consequently every remaining noncube solution satisfies
+\begin{equation}\label{eq:327}
+ 10^{31}\le B<10^{32.7}.
+\end{equation}
+
+\begin{proposition}[Seventeen twist families]\label{prop:twists}
+Every noncube solution to which \eqref{eq:327} applies has
+\[
+ B=Dc^3,\qquad c=\rad(B)\text{ squarefree},\qquad \rad(D)\mid c.
+\]
+The complete conservative list of admissible pairs of local orders
+and nontrivial twists is
+\begin{equation}\label{eq:ds}
+ \begin{array}{ccl}
+ \toprule
+ m_2&m_3&D\\\midrule
+ 0&0&5,7,11,13,17,19,23,25,29,31,35,37,41,43,47,49\\
+ 0&3&5,7\\
+ 0&4&3\\
+ 3&0&5,7,11,13\\
+ 3&3&\text{none}\\\bottomrule
+ \end{array}
+\end{equation}
+\end{proposition}
+\begin{proof}
+From \eqref{eq:budgets} and the lower bounds for \(E(m)\) observe
+\[
+ \begin{split}
+ E(6)\log5&>0.106196,\qquad E(4)\log53>0.106196,\\
+ E(5)\log11&>0.106196,\\
+ E(4)\log(5\cdot7\cdot11)&>0.106196.
+ \end{split}
+\]
+Since \(E\) increases, every good-prime exponent is 3, 4 or 5,
+exceptions must be primes at most 47, exponent 5 is allowed
+only at 5 or 7, and at most two distinct exceptions are
+possible. Since \(m_2,m_3\le4\), writing \(D=B/\rad(B)^3\)
+gives the asserted form. For each row, enumerate zero, one or two
+exceptional primes from \(5,7,\ldots,47\) with exponent
+4 or 5, and include a factor 3 in \(D\) when \(m_3=4\).
+Compare the sum of costs \(0.02720168\log p\) for exponent 4
+and \(0.05022590\log p\) for exponent 5 with the corresponding
+budget in \eqref{eq:budgets}. Discard only when a rational
+lower bound for the cost exceeds that budget. Remove \(D=1\)
+by Lemma~\ref{lem:cubes}. Performing this finite enumeration
+with the script gives \eqref{eq:ds}.
+\end{proof}
+
+\section{The exact residual search}\label{sec:search}
+For each row in \eqref{eq:ds} put \(r=\rad(D)\), \(c=rk\).
+We enumerate integers \(k\) bounded below by \(D(rk)^3\ge10^{31}\).
+Let \(e_D\) denote the good-prime cost:
+\[
+ e_D=\begin{cases}
+ 0,&D=3,\\
+ 0.05022590\log5,&D=25,\\
+ 0.05022590\log7,&D=49,\\
+ 0.02720168\log D,&\text{otherwise}.
+ \end{cases}
+\]
+The last case includes \(D=35\), for which the costs add.
+The two necessary conditions on the upper endpoint are
+\[
+ (D(rk)^3)^{10}<10^{327},
+ \qquad
+ \alpha\log(D(rk)^3)+e_D\le31\alpha\log10+b_{m_2,m_3}.
+\]
+We use outward integer bounds. The lower endpoint is the exact
+least integer passing the lower bound. For each upper endpoint
+\(k_{\max}\), the next integer is excluded either by the exact
+integer power comparison or by a certified interval lower
+bound on the increasing left-hand side of the second inequality.
+The complete table of endpoints is in Appendix~\ref{app:ranges}.
+The generator \texttt{make\_ranges.py} uses decimal arithmetic
+only for an initial guess and rational comparisons for the
+certificate; no rounded transcendental calculation removes a
+candidate.
+
+\subsection{Sieve correctness}
+Write \(F(k)=D r^3 k^3-1\), the hypothetical powerful number.
+For a fixed twist merge the ranges using the individual upper
+cap for each allowed pair \((m_2,m_3)\).
+\begin{enumerate}
+\item Test \(c=rk\) for squarefreeness: remove multiples of
+\(p^2\) in \(k\) and multiples of \(p\) in \(k\) for \(p\mid r\).
+Use the 36 residue classes of \(k\) for the tests at 2, 3,
+the allowed orders of \(B\), and the exclusion of
+\(v_2(F)=1\) and \(v_3(F)=1\).
+\item For every prime \(5\le p\le10^7\), find all roots of
+\(D r^3 k^3\equiv1\bmod p\).
+There are none if \(p\mid Dr\). If \(p\equiv2\bmod3\) the
+cube map is bijective. If \(p\equiv1\bmod3\) the target must be
+a cubic residue and then has three distinct roots. Finite-field
+arithmetic gives the roots, and each is checked by substitution.
+\item At each root \(a\bmod p\), \(F'(a)=3Dr^3a^2\) is a
+unit. The unique lift of the root modulo \(p^2\) is
+\(a+pj\), with \(j\equiv-(F(a)/p)/F'(a)\bmod p\).
+Delete the entire class \(a\bmod p\) except its lifted subclass
+modulo \(p^2\). Exactly the candidates with \(v_p(F)=1\)
+are deleted by this rule.
+\item For every survivor remove the complete powers of 2 and 3;
+for the other primes use the retained lifted subclasses to
+remove every power of \(p\). All prime divisors of the
+remaining integer \(N\) exceed \(10^7\). Since
+\(N\le F(k)<10^{32.7}<(10^7)^5\), Lemma~\ref{lem:residual}
+reduces the final test exactly to an integer square or cube.
+\end{enumerate}
+The sieve tests only necessary conditions on \(B\), and the
+powerfulness test on the surviving \(F(k)\) is exact.
+Thus absence of hits excludes all hypothetical solutions
+in these intervals. No probabilistic primality test or
+floating-point acceptance decision is used.
+
+\subsection{Results of the computation}
+All intervals were exhaustively processed three times in the first version.
+Two runs used the same main C++ engine with different segment
+sizes; a third used a modified engine with different cube-root
+enumeration, obstruction marking and integer power tests.
+The third shares the Hensel-lifting and range machinery and is
+a cross-check of the algorithms, not a wholly independent
+implementation. The results agree for each twist:
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+\(D\)&Raw indices&Admissible&After sieve&Hits\\\midrule
+3 & 1\,452\,908\,280 & 220\,815\,482 & 34\,129\,618 & 0\\
+5 & 6\,733\,600\,776 & 598\,713\,326 & 93\,079\,906 & 0\\
+7 & 3\,273\,392\,406 & 282\,147\,504 & 40\,794\,752 & 0\\
+11 & 1\,187\,670\,326 & 96\,735\,286 & 13\,390\,412 & 0\\
+13 & 800\,949\,965 & 62\,351\,243 & 6\,677\,131 & 0\\
+17 & 411\,546\,266 & 59\,072\,687 & 10\,019\,202 & 0\\
+19 & 307\,174\,478 & 44\,350\,692 & 7\,334\,434 & 0\\
+23 & 179\,845\,115 & 13\,097\,142 & 1\,805\,250 & 0\\
+25 & 1\,026\,275\,063 & 64\,989\,620 & 10\,106\,794 & 0\\
+29 & 85\,995\,358 & 6\,317\,062 & 605\,149 & 0\\
+31 & 67\,551\,420 & 4\,972\,881 & 546\,062 & 0\\
+35 & 41\,127\,513 & 4\,557\,776 & 823\,025 & 0\\
+37 & 31\,587\,045 & 4\,674\,365 & 675\,420 & 0\\
+41 & 17\,374\,048 & 1\,288\,813 & 123\,885 & 0\\
+43 & 12\,060\,945 & 895\,693 & 84\,986 & 0\\
+47 & 3\,939\,309 & 293\,105 & 32\,630 & 0\\
+49 & 162\,187\,086 & 10\,784\,153 & 1\,559\,055 & 0\\
+\midrule
+Total&15\,795\,185\,399&1\,476\,056\,830&221\,787\,711&0\\
+\bottomrule
+\end{tabular}
+\caption{Complete search. Raw indices include those rejected by
+the local-order and squarefreeness conditions. Admissible indices
+pass those conditions and the tests at 2 and 3.}
+\label{tab:search}
+\end{table}
+
+The recorded Linux runs with seven workers took 54.604, 45.265
+and 41.757 seconds respectively, including the stages reported
+by their respective executable timing logs. These timings are
+environment-specific and are not part of the proof.
+On 20 December 2026 we performed a fresh complete replay with
+the alternative C++17 engine, seven workers, segment size
+\(6{,}000{,}017\), and a new output directory (zero resumed
+indices). It reproduced all four totals, including zero hits.
+The exact constant and range scripts, the pure-cube calculation,
+and the alternative engine self-test also passed. The new
+segment coverage, per-family counts, source/range hashes and log
+are supplied in the revision supplement. This is a repeat of
+the existing alternative implementation, not a new independent
+algorithm. The source files, numerical interval verification,
+ranges, segment records and logs are supplied as a separate
+supplement.
+The replay commands in Appendix~\ref{app:replay} reproduce the
+finite part without data downloads.
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Proposition~\ref{prop:profile} gives \(B<10^{34}\).
+Lemma~\ref{lem:cubes} eliminates cubes in this range.
+Proposition~\ref{prop:twists} and \eqref{eq:327} leave precisely
+the conservative finite families in \eqref{eq:ds}, with the
+certified endpoints of Appendix~\ref{app:ranges}. The exact
+search excludes every candidate in these families.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The large range is excluded by Theorem~\ref{thm:large}.
+The externally reported enumeration \cite{Jain}, taken as
+an input, excludes \(B\le10^{31}\) in the required orientation.
+Their ranges cover all possible positive \(A\).
+\end{proof}
+
+\section{Verification status}
+The application of the spectral inequality is conditional on
+the correctness of the cited December 14, 2026 preprints.
+Their unrestricted-weight inequality is a substantive input,
+not replaced here by a proof of the underlying comparison
+theory. The relevant OpenAI formalization guide states that
+its Lean scope does not cover the main results of the spectral
+height preprint \cite{Lean385}; this work likewise does not
+provide a formal Lean proof. The prior exhaustive enumeration
+up to \(10^{31}\) is also an external input, not independently
+reproduced by the present project. The new finite computations
+above that threshold are reproduced by the accompanying source
+and logs and were cross-checked as described in
+Section~\ref{sec:search}. The original research and this
+manuscript were developed with substantial ChatGPT assistance,
+including proof exploration, computational verification and
+drafting. Human expert review of the analytic dependency and
+of the new argument remains to be obtained before an
+unconditional claim is warranted.
+
+\appendix
+\section{Certified integer ranges}\label{app:ranges}
+Each interval is inclusive; \(m_2=v_2(B)\) and \(m_3=v_3(B)\).
+The listed values are safe outward bounds, not exact counts
+of admissible integers.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+\(D\)&\(r\)&\(m_2\)&\(m_3\)&\(k_{\min}\)&\(k_{\max}\)\\\midrule
+3 & 3 & 0 & 4 & 4\,979\,338\,608 & 6\,432\,246\,887\\
+5 & 5 & 0 & 0 & 2\,519\,842\,100 & 9\,253\,442\,875\\
+5 & 5 & 0 & 3 & 2\,519\,842\,100 & 3\,121\,860\,127\\
+5 & 5 & 3 & 0 & 2\,519\,842\,100 & 4\,839\,397\,947\\
+7 & 7 & 0 & 0 & 1\,608\,925\,544 & 4\,882\,317\,949\\
+7 & 7 & 0 & 3 & 1\,608\,925\,544 & 1\,647\,161\,380\\
+7 & 7 & 3 & 0 & 1\,608\,925\,544 & 2\,553\,371\,732\\
+11 & 11 & 0 & 0 & 880\,663\,006 & 2\,068\,333\,331\\
+11 & 11 & 3 & 0 & 880\,663\,006 & 1\,081\,704\,206\\
+13 & 13 & 0 & 0 & 704\,815\,637 & 1\,505\,765\,601\\
+13 & 13 & 3 & 0 & 704\,815\,637 & 787\,490\,566\\
+17 & 17 & 0 & 0 & 492\,872\,710 & 904\,418\,975\\
+19 & 19 & 0 & 0 & 424\,940\,899 & 732\,115\,376\\
+23 & 23 & 0 & 0 & 329\,379\,237 & 509\,224\,351\\
+25 & 5 & 0 & 0 & 1\,473\,612\,600 & 2\,499\,887\,662\\
+29 & 29 & 0 & 0 & 241\,807\,261 & 327\,802\,618\\
+31 & 31 & 0 & 0 & 221\,233\,595 & 288\,785\,014\\
+35 & 35 & 0 & 0 & 188\,181\,074 & 229\,308\,586\\
+37 & 37 & 0 & 0 & 174\,742\,161 & 206\,329\,205\\
+41 & 41 & 0 & 0 & 152\,389\,435 & 169\,763\,482\\
+43 & 43 & 0 & 0 & 143\,012\,960 & 155\,073\,904\\
+47 & 47 & 0 & 0 & 127\,019\,244 & 130\,958\,552\\
+49 & 7 & 0 & 0 & 841\,078\,633 & 1\,003\,265\,718\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Reproducing the finite checks}\label{app:replay}
+The supplement uses Python 3 and a C++17 compiler with
+unsigned 128-bit integer support (GCC or compatible Clang).
+From the supplement's verification directory:
+\begin{samepage}
+\begin{verbatim}
+python3 check_constants.py
+python3 check_classification.py
+g++ -O3 -std=c++17 check_cubes.cpp -o check_cubes
+./check_cubes
+g++ -O3 -std=c++17 -pthread search.cpp -o search
+./search --selftest
+./search ranges.csv results_main 7 8000000 full
+g++ -O3 -std=c++17 -pthread search_alternative.cpp -o search_alt
+./search_alt --selftest
+./search_alt ranges.csv results_alt 7 6000017 full
+python3 audit_certificate.py
+\end{verbatim}
+\end{samepage}
+Use fresh result directories for a complete replay; the engines
+also support resuming completed segments. The last command
+audits the stored original certificates rather than rerunning
+the sieve. The numerical and range scripts use exact integer
+or rational decisions. The main engine's approximate square and
+cube roots only supply initial guesses; subsequent integer
+correction and equality decide the result. The alternative
+engine uses exact binary search after modular residue filters.
+The replay verifies the finite search, not the spectral premise.
+For the revised cutoff, run additionally
+\texttt{python3 check\_revision.py}; for the new replay certificate,
+run \texttt{python3 audit\_revision\_replay.py}.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos1976}
+P.~Erd\H{o}s, \emph{Problems and results on number theoretic
+properties of consecutive integers and related questions},
+Proc. Fifth Manitoba Conf. Numerical Mathematics (1976), 25--44.
+\bibitem{EP366}
+Erd\H{o}s Problems, Problem 366,
+\url{https://www.erdosproblems.com/366}.
+\bibitem{Height}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+preprint, edition of December 14, 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Manuscript (versioned repository)}.
+\bibitem{Beal}
+OpenAI, \emph{Beal's conjecture and primes of order three},
+preprint, edition of December 14, 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Manuscript (versioned repository)}.
+\bibitem{Lean385}
+OpenAI, \emph{Beal's conjecture and powerful progressions:
+scope of Lean formalization}, December 2026,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md}{formalization guide}.
+\bibitem{Jain}
+B.~Jain, \emph{Cube-full numbers with a powerful neighbour up to
+\(10^{31}\): an exhaustive search for Erd\H{o}s problems \#366, \#364
+and \#137}, preprint, December 13, 2026,
+\href{https://doi.org/10.5281/zenodo.25139770}{doi:10.5281/zenodo.25139770}.
+\end{thebibliography}
+\end{document}
